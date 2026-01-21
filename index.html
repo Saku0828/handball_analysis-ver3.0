@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Handball xG Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<h1>ハンドボール 試合分析（xG）</h1>
+
+<p id="loading" style="color:red;font-weight:bold;">
+  xGモデルを読み込み中…
+</p>
+
+
+<div id="report">
+
+<section class="box">
+  <h2>試合情報</h2>
+  <label>試合名 <input id="matchName"></label>
+  <label>日付 <input type="date" id="matchDate"></label>
+</section>
+
+<section class="box">
+  <h2>シュート入力</h2>
+
+  <label>チーム
+    <select id="team">
+      <option value="A">自チーム</option>
+      <option value="B">相手チーム</option>
+    </select>
+  </label>
+
+  <label>距離
+    <select id="distance">
+      <option value="1">6–7m</option>
+      <option value="2">7–9m</option>
+      <option value="3">9m以上</option>
+    </select>
+  </label>
+
+  <label>角度
+    <select id="angle">
+      <option value="1">右45°</option>
+      <option value="2">右30°</option>
+      <option value="3">正面右</option>
+      <option value="4">正面左</option>
+      <option value="5">左30°</option>
+      <option value="6">左45°</option>
+    </select>
+  </label>
+
+  <label>コース
+    <select id="course">
+      <option value="1">引っ張り</option>
+      <option value="2">正面</option>
+      <option value="3">流し</option>
+    </select>
+  </label>
+
+  <label>状況
+    <select id="free">
+      <option value="1">フリー</option>
+      <option value="0">DFあり</option>
+    </select>
+  </label>
+
+  <label>結果
+    <select id="goal">
+      <option value="1">ゴール</option>
+      <option value="0">ノーゴール</option>
+    </select>
+  </label>
+
+  <button onclick="addShot()">追加</button>
+</section>
+
+<section class="box scoreboard">
+  <h2>スコアボード</h2>
+  <table>
+    <tr><th></th><th>得点</th><th>xG</th><th>xG差</th><th>成功率</th></tr>
+    <tr><td>自チーム</td><td id="gA">0</td><td id="xgA">0.00</td><td id="diffA">0.00</td><td id="rateA">0%</td></tr>
+    <tr><td>相手</td><td id="gB">0</td><td id="xgB">0.00</td><td id="diffB">0.00</td><td id="rateB">0%</td></tr>
+  </table>
+</section>
+
+<section class="box">
+  <h2>ヒートマップ</h2>
+  <button onclick="mode='shot';draw()">本数</button>
+  <button onclick="mode='xg';draw()">xG</button>
+
+  <div class="heatWrap">
+    <div>
+      <h3>自チーム</h3>
+      <canvas id="courtA" width="420" height="340"></canvas>
+    </div>
+    <div>
+      <h3>相手チーム</h3>
+      <canvas id="courtB" width="420" height="340"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="box">
+  <h2>自動コメント</h2>
+  <p id="comment"></p>
+</section>
+
+</div>
+
+<section class="box">
+  <button onclick="exportPDF()">PDFで試合レポート出力</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

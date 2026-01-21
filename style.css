@@ -1,0 +1,46 @@
+body {
+  font-family: sans-serif;
+  margin: 20px;
+}
+
+h1 {
+  margin-bottom: 10px;
+}
+
+.box {
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin-bottom: 20px;
+  max-width: 900px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+button {
+  padding: 6px 14px;
+  margin-right: 6px;
+}
+
+.scoreboard table {
+  border-collapse: collapse;
+}
+
+.scoreboard th,
+.scoreboard td {
+  border: 1px solid #999;
+  padding: 6px 12px;
+  text-align: center;
+}
+
+.heatWrap {
+  display: flex;
+  gap: 30px;
+}
+
+canvas {
+  border: 1px solid #333;
+  background: #fafafa;
+}
